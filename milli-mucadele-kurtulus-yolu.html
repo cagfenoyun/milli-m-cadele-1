@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Millî Mücadele — Kurtuluş Yolu | 4. Sınıf Sosyal Bilgiler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#c1121f; --red-d:#8d0b14; --cream:#fff8ec; --gold:#f2b632; --navy:#1d2b4f;
+  --ink:#24211d; --green:#15a34a; --wrong:#dc2626; --card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Baloo 2","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);
+  background:var(--cream);
+  background-image:radial-gradient(circle at 10% 10%,rgba(193,18,31,.07) 0 120px,transparent 121px),
+    radial-gradient(circle at 92% 85%,rgba(242,182,50,.15) 0 160px,transparent 161px);
+  overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer;border:none}
+.screen{display:none;min-height:100vh;padding:18px 22px 28px}
+.screen.active{display:block}
+/* ---------- header ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.flag{width:58px;height:40px;background:var(--red);border-radius:6px;position:relative;box-shadow:0 3px 0 var(--red-d)}
+.flag:before{content:"";position:absolute;left:12px;top:8px;width:24px;height:24px;border-radius:50%;background:#fff}
+.flag:after{content:"";position:absolute;left:18px;top:11px;width:19px;height:19px;border-radius:50%;background:var(--red)}
+.flag i{position:absolute;left:36px;top:15px;width:10px;height:10px;background:#fff;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.brand h1{font-size:1.6rem;line-height:1;color:var(--red-d)}
+.brand small{display:block;font-size:.95rem;color:#6b5f52;font-weight:500}
+.tbtn{background:#fff;border:2px solid #e8dccb;border-radius:12px;padding:8px 14px;font-size:1rem;font-weight:700;color:var(--navy)}
+.tbtn:hover{background:#fff3e0}
+/* ---------- home ---------- */
+.hero{max-width:1100px;margin:10px auto 0;text-align:center}
+.hero h2{font-size:clamp(2.2rem,5vw,3.8rem);color:var(--red);line-height:1.05;text-shadow:0 3px 0 #f4d9b5}
+.hero p.lead{font-size:1.3rem;color:#5b5045;margin:8px 0 22px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin:0 auto}
+.mode{background:#fff;border-radius:22px;padding:22px 18px;border:3px solid #f0e2cd;box-shadow:0 6px 0 #ead6b8;text-align:left;transition:.15s}
+.mode:hover{transform:translateY(-4px);border-color:var(--gold)}
+.mode .ic{font-size:2.6rem}
+.mode h3{font-size:1.55rem;color:var(--navy);margin:4px 0}
+.mode p{font-size:1.05rem;color:#5e554b;line-height:1.35}
+.mode .go{margin-top:12px;display:inline-block;background:var(--red);color:#fff;border-radius:12px;padding:6px 16px;font-weight:800;font-size:1.1rem;box-shadow:0 4px 0 var(--red-d)}
+.setup{max-width:1100px;margin:22px auto 0;background:#fff;border-radius:22px;border:3px solid #f0e2cd;padding:18px 20px}
+.setup h4{font-size:1.3rem;color:var(--navy);margin-bottom:10px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.row label{font-weight:700;font-size:1.1rem}
+.seg{display:inline-flex;background:#f6efe4;border-radius:12px;padding:4px;gap:4px}
+.seg button{background:transparent;padding:6px 14px;border-radius:9px;font-size:1.05rem;font-weight:700;color:#6b5f52}
+.seg button.on{background:var(--navy);color:#fff}
+.teams-edit{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.teams-edit input{width:100%;font-family:inherit;font-size:1.1rem;font-weight:700;padding:8px 10px;border-radius:12px;border:3px solid #ddd}
+.teams-edit input:disabled{opacity:.35}
+/* ---------- scoreboard ---------- */
+.score-strip{display:flex;gap:10px;flex-wrap:wrap}
+.tchip{display:flex;align-items:center;gap:8px;background:#fff;border:3px solid #eee;border-radius:14px;padding:6px 12px;font-weight:800;font-size:1.15rem;transition:.2s}
+.tchip .dot{width:18px;height:18px;border-radius:50%}
+.tchip .pts{background:#f6efe4;border-radius:8px;padding:0 8px;min-width:34px;text-align:center}
+.tchip.turn{transform:scale(1.07);box-shadow:0 0 0 4px var(--gold)}
+.tchip .jk{font-size:.85rem;font-weight:700;color:#7a6b5b}
+/* ---------- map ---------- */
+.mapwrap{background:#fff;border-radius:22px;border:3px solid #f0e2cd;padding:8px;box-shadow:0 6px 0 #ead6b8}
+svg#map{width:100%;height:auto;display:block}
+.node-label{font-weight:800;font-size:19px;fill:var(--navy)}
+.node-year{font-size:14px;fill:#8a7a68;font-weight:600}
+.token{transition:transform .9s cubic-bezier(.5,1.6,.5,1)}
+.turnbar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.turnmsg{font-size:1.7rem;font-weight:800}
+.bigbtn{background:var(--red);color:#fff;font-size:1.5rem;font-weight:800;padding:12px 30px;border-radius:16px;box-shadow:0 6px 0 var(--red-d)}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--red-d)}
+.bigbtn.navy{background:var(--navy);box-shadow:0 6px 0 #0f1830}
+.bigbtn.gold{background:var(--gold);color:#3b2a00;box-shadow:0 6px 0 #b9851a}
+.bigbtn:disabled{opacity:.4;cursor:default}
+.stopinfo{margin:12px auto 0;max-width:900px;background:#fff4d6;border:3px dashed var(--gold);border-radius:16px;padding:10px 16px;text-align:center;font-size:1.25rem;font-weight:700;color:#5a4300;min-height:56px}
+/* ---------- modal / question ---------- */
+.overlay{position:fixed;inset:0;background:rgba(20,16,12,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.overlay.show{display:flex}
+.qcard{background:#fff;width:min(1050px,100%);border-radius:26px;padding:24px 26px;box-shadow:0 20px 60px rgba(0,0,0,.35);position:relative;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.qteam{font-weight:800;font-size:1.3rem;padding:4px 14px;border-radius:12px;color:#fff}
+.timer{font-size:1.6rem;font-weight:800;width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--red) var(--p,100%),#f1e7d8 0);position:relative}
+.timer span{position:relative;background:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.qtext{font-size:clamp(1.6rem,3vw,2.35rem);font-weight:800;line-height:1.2;color:var(--navy);margin:6px 0 18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{background:#f8f2e8;border:3px solid #eadcc6;border-radius:18px;padding:14px 16px;font-size:clamp(1.15rem,2.1vw,1.5rem);font-weight:700;text-align:left;display:flex;gap:12px;align-items:center;color:var(--ink);transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--navy);background:#fff}
+.opt b{flex:0 0 42px;height:42px;border-radius:12px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.opt.correct{background:#dcfce7;border-color:var(--green)}
+.opt.correct b{background:var(--green)}
+.opt.wrong{background:#fee2e2;border-color:var(--wrong)}
+.opt.wrong b{background:var(--wrong)}
+.opt.gone{visibility:hidden}
+.opt:disabled{cursor:default}
+.feedback{margin-top:16px;border-radius:16px;padding:12px 16px;font-size:1.25rem;font-weight:700;display:none}
+.feedback.ok{display:block;background:#dcfce7;color:#14532d}
+.feedback.no{display:block;background:#fee2e2;color:#7f1d1d}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.joker{background:#fff;border:3px solid var(--gold);color:#6b4b00;font-weight:800;font-size:1.15rem;padding:8px 16px;border-radius:14px}
+.joker:disabled{opacity:.35;cursor:default}
+/* ---------- hero mode ---------- */
+.stage{max-width:1100px;margin:0 auto}
+.panel{background:#fff;border-radius:24px;border:3px solid #f0e2cd;padding:22px 24px;box-shadow:0 6px 0 #ead6b8}
+.clues{display:flex;flex-direction:column;gap:10px;margin:12px 0 18px}
+.clue{background:#fff7e6;border-left:8px solid var(--gold);border-radius:12px;padding:10px 16px;font-size:clamp(1.25rem,2.3vw,1.65rem);font-weight:700;animation:pop .25s}
+.clue em{font-style:normal;color:#a16207;font-size:.85em;margin-right:6px}
+.cluepts{font-weight:800;font-size:1.2rem;color:var(--red-d)}
+.portrait{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--red),#e85d04);display:flex;align-items:center;justify-content:center;font-size:3rem;color:#fff;box-shadow:0 5px 0 var(--red-d)}
+/* ---------- timeline mode ---------- */
+.slots{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.slot{width:180px;min-height:132px;border:3px dashed #d6c4a8;border-radius:16px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;font-weight:700;background:#fffdf8;position:relative}
+.slot .num{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:10px;padding:0 10px;font-size:1rem}
+.slot.filled{border-style:solid;border-color:var(--navy);background:#eef2ff;cursor:pointer}
+.slot.good{border-color:var(--green);background:#dcfce7}
+.slot.bad{border-color:var(--wrong);background:#fee2e2}
+.slot .date{display:block;margin-top:6px;font-size:.95rem;color:#14532d;background:#fff;border-radius:8px;padding:0 6px}
+.slot.bad .date{color:#7f1d1d}
+.ecards{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ecard{width:200px;min-height:110px;background:#fff7e6;border:3px solid var(--gold);border-radius:16px;padding:10px;font-size:1.1rem;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 5px 0 #d9a52c;transition:.12s}
+.ecard:hover{transform:translateY(-3px)}
+.ecard.used{visibility:hidden}
+.arrow{font-size:2rem;color:#c9b69a;align-self:center}
+/* ---------- end ---------- */
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin:24px 0}
+.pod{width:190px;text-align:center}
+.pod .bar{border-radius:16px 16px 0 0;color:#fff;font-size:2.4rem;font-weight:800;display:flex;align-items:flex-start;justify-content:center;padding-top:8px}
+.pod .nm{font-size:1.35rem;font-weight:800;margin-bottom:6px}
+.pod .sc{font-size:1.1rem;color:#6b5f52;font-weight:700}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+.center{text-align:center}
+.mt{margin-top:16px}
+.hint{font-size:1.05rem;color:#7a6b5b}
+footer{text-align:center;color:#9a8b78;font-size:.95rem;margin-top:22px}
+@media (max-width:820px){
+  .modes{grid-template-columns:1fr}
+  .teams-edit{grid-template-columns:1fr 1fr}
+  .opts{grid-template-columns:1fr}
+  .slot{width:140px}.ecard{width:150px}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<!-- ================= HOME ================= -->
+<section class="screen active" id="home">
+  <div class="topbar">
+    <div class="brand"><div class="flag"><i></i></div><div><h1>Millî Mücadele</h1><small>4. Sınıf Sosyal Bilgiler</small></div></div>
+    <div><button class="tbtn" onclick="toggleFS()">⛶ Tam Ekran</button> <button class="tbtn" id="sndBtn" onclick="toggleSound()">🔊 Ses Açık</button></div>
+  </div>
+  <div class="hero">
+    <h2>Kurtuluş Yolu</h2>
+    <p class="lead">Samsun’dan Cumhuriyet’e uzanan destanı takım takım yeniden yaşayalım!</p>
+  </div>
+  <div class="modes">
+    <button class="mode" onclick="startRoute()">
+      <div class="ic">🗺️</div><h3>1. Kurtuluş Yolu Yarışı</h3>
+      <p>Her doğru cevapta takımın Samsun’dan Cumhuriyet’e bir durak ilerler. İlk varan kazanır!</p>
+      <span class="go">Başla ▶</span>
+    </button>
+    <button class="mode" onclick="startHero()">
+      <div class="ic">🎖️</div><h3>2. Kim Bu Kahraman?</h3>
+      <p>İpuçları tek tek açılır. Ne kadar erken bilirsen o kadar çok puan: 3 – 2 – 1.</p>
+      <span class="go">Başla ▶</span>
+    </button>
+    <button class="mode" onclick="startTimeline()">
+      <div class="ic">📜</div><h3>3. Zaman Şeridi</h3>
+      <p>Olay kartlarını eskiden yeniye doğru sırala. Her doğru yer 1 puan, hepsi doğruysa +2 bonus!</p>
+      <span class="go">Başla ▶</span>
+    </button>
+  </div>
+
+  <div class="setup">
+    <h4>⚙️ Oyun Ayarları</h4>
+    <div class="row"><label>Takım sayısı:</label>
+      <div class="seg" id="segTeams"><button data-v="2" class="on">2</button><button data-v="3">3</button><button data-v="4">4</button></div>
+      <label style="margin-left:14px">Soru süresi:</label>
+      <div class="seg" id="segTime"><button data-v="0">Kapalı</button><button data-v="20">20 sn</button><button data-v="30" class="on">30 sn</button><button data-v="45">45 sn</button></div>
+    </div>
+    <div class="row"><label>Yarışta doğru cevap:</label>
+      <div class="seg" id="segStep"><button data-v="1" class="on">1 durak (uzun oyun)</button><button data-v="2">2 durak (kısa oyun)</button></div>
+      <label style="margin-left:14px">Kahraman / Zaman tur sayısı (takım başına):</label>
+      <div class="seg" id="segRounds"><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button></div>
+    </div>
+    <div class="row"><label>Takım adları:</label></div>
+    <div class="teams-edit" id="teamInputs"></div>
+  </div>
+  <footer>Konular: Mondros, işgaller, Samsun’dan Ankara’ya, TBMM, cepheler, Sakarya, Büyük Taarruz, Mudanya, Lozan, Cumhuriyet, Millî Mücadele kahramanları</footer>
+</section>
+
+<!-- ================= ROUTE GAME ================= -->
+<section class="screen" id="route">
+  <div class="topbar">
+    <div class="brand"><div class="flag"><i></i></div><div><h1>Kurtuluş Yolu Yarışı</h1><small>İlk Cumhuriyet’e ulaşan takım kazanır</small></div></div>
+    <div class="score-strip" id="routeScores"></div>
+    <div><button class="tbtn" onclick="toggleFS()">⛶</button> <button class="tbtn" onclick="goHome()">🏠 Menü</button></div>
+  </div>
+  <div class="mapwrap"><svg id="map" viewBox="0 0 1000 470"></svg></div>
+  <div class="turnbar">
+    <div class="turnmsg" id="routeTurn"></div>
+    <button class="bigbtn" id="askBtn" onclick="askRouteQ()">Soruyu Göster ❓</button>
+  </div>
+  <div class="stopinfo" id="stopInfo">🚢 Yolculuk İstanbul’dan başlıyor. Mustafa Kemal Bandırma Vapuru ile Samsun’a gidecek!</div>
+</section>
+
+<!-- ================= HERO GAME ================= -->
+<section class="screen" id="hero">
+  <div class="topbar">
+    <div class="brand"><div class="flag"><i></i></div><div><h1>Kim Bu Kahraman?</h1><small id="heroRound"></small></div></div>
+    <div class="score-strip" id="heroScores"></div>
+    <div><button class="tbtn" onclick="toggleFS()">⛶</button> <button class="tbtn" onclick="goHome()">🏠 Menü</button></div>
+  </div>
+  <div class="stage panel">
+    <div style="display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div style="display:flex;gap:16px;align-items:center">
+        <div class="portrait" id="heroPortrait">?</div>
+        <div><div class="turnmsg" id="heroTurn"></div><div class="cluepts" id="cluePts"></div></div>
+      </div>
+      <button class="bigbtn gold" id="nextClueBtn" onclick="nextClue()">Sonraki İpucu 💡</button>
+    </div>
+    <div class="clues" id="clues"></div>
+    <div class="opts" id="heroOpts"></div>
+    <div class="feedback" id="heroFb"></div>
+    <div class="center mt"><button class="bigbtn navy" id="heroNext" style="display:none" onclick="heroNextTurn()">Sıradaki Takım ▶</button></div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE GAME ================= -->
+<section class="screen" id="timeline">
+  <div class="topbar">
+    <div class="brand"><div class="flag"><i></i></div><div><h1>Zaman Şeridi</h1><small id="tlRound"></small></div></div>
+    <div class="score-strip" id="tlScores"></div>
+    <div><button class="tbtn" onclick="toggleFS()">⛶</button> <button class="tbtn" onclick="goHome()">🏠 Menü</button></div>
+  </div>
+  <div class="stage panel">
+    <div class="center"><div class="turnmsg" id="tlTurn"></div>
+      <p class="hint">Kartlara <b>eskiden yeniye</b> doğru sırayla dokun. Yanlış yerleştirdiğin kartı kutusuna dokunarak geri alabilirsin.</p></div>
+    <div class="slots" id="slots"></div>
+    <div class="ecards" id="ecards"></div>
+    <div class="feedback" id="tlFb" style="text-align:center"></div>
+    <div class="center mt">
+      <button class="bigbtn" id="tlCheck" onclick="tlCheck()" disabled>Kontrol Et ✔</button>
+      <button class="bigbtn navy" id="tlNext" style="display:none" onclick="tlNextTurn()">Sıradaki Takım ▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= END ================= -->
+<section class="screen" id="end">
+  <div class="center" style="max-width:1000px;margin:30px auto">
+    <div style="font-size:4rem">🏆</div>
+    <h2 style="font-size:3rem;color:var(--red)" id="endTitle">Tebrikler!</h2>
+    <p class="lead" style="font-size:1.4rem;color:#5b5045" id="endSub"></p>
+    <div class="podium" id="podium"></div>
+    <p style="font-size:1.35rem;font-weight:700;color:var(--navy);max-width:800px;margin:0 auto 20px">“Millî Mücadele; kadın erkek, genç yaşlı demeden milletimizin birlik ve dayanışmasıyla kazanıldı.”</p>
+    <button class="bigbtn" onclick="goHome()">🏠 Ana Menü</button>
+  </div>
+</section>
+
+<!-- ================= QUESTION MODAL ================= -->
+<div class="overlay" id="qOverlay">
+  <div class="qcard">
+    <div class="qhead">
+      <div class="qteam" id="qTeam"></div>
+      <div class="timer" id="timer"><span id="timerTxt">30</span></div>
+    </div>
+    <div class="qtext" id="qText"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="feedback" id="qFb"></div>
+    <div class="qfoot">
+      <button class="joker" id="jokerBtn" onclick="useJoker()">✂️ Yarı Yarıya Jokeri</button>
+      <button class="bigbtn navy" id="qContinue" style="display:none" onclick="closeRouteQ()">Devam ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   VERİLER
+   ========================================================= */
+const QUESTIONS = [
+ {q:"Mondros Ateşkes Antlaşması hangi tarihte imzalandı?", o:["30 Ekim 1918","19 Mayıs 1919","23 Nisan 1920","29 Ekim 1923"], e:"Mondros ile ordumuzun silahları alındı ve işgaller başladı."},
+ {q:"Osmanlı Devleti Birinci Dünya Savaşı’na hangi devletin yanında girdi?", o:["Almanya","İngiltere","Fransa","Yunanistan"], e:"Osmanlı, kaybettiği toprakları geri almak için Almanya’nın yanında savaşa girdi."},
+ {q:"Birinci Dünya Savaşı’nda düşman donanmalarının geçemediği yer neresidir?", o:["Çanakkale Boğazı","Sakarya Nehri","Lozan","Kocatepe"], e:"Çanakkale’de dünyanın en güçlü donanmaları boğazı geçemedi."},
+ {q:"15 Mayıs 1919’da İzmir’i hangi devletin askerleri işgal etti?", o:["Yunanistan","Fransa","İtalya","İngiltere"], e:"Yunan askerlerinin İzmir’e çıkması en büyük tepkiyi doğuran işgal oldu."},
+ {q:"İzmir’in işgalinde düşmana ilk kurşunu sıkan gazeteci kimdir?", o:["Hasan Tahsin","Sütçü İmam","Şahin Bey","Ali Saip Bey"], e:"Hasan Tahsin’e bu yüzden “İlk Kurşun” kahramanı denir."},
+ {q:"İşgallere karşı halkın kendiliğinden kurduğu gönüllü silahlı birliklere ne ad verilir?", o:["Kuva-yı Millîye","Tekâlif-i Millîye","Temsil Heyeti","Mebusan Meclisi"], e:"Kuva-yı Millîye “millî kuvvetler” demektir; daha sonra düzenli orduya katıldı."},
+ {q:"Millî Mücadele’nin parolası hangisidir?", o:["Ya istiklâl ya ölüm!","Yurtta sulh, cihanda sulh","Ne mutlu Türküm diyene!","Hayatta en hakiki mürşit ilimdir."], e:"“Ya istiklâl ya ölüm!” yani “Ya bağımsızlık ya ölüm!”"},
+ {q:"Mustafa Kemal Samsun’a hangi vapurla gitti?", o:["Bandırma Vapuru","Ertuğrul Vapuru","Nusret","Gülcemal Vapuru"], e:"Mustafa Kemal İstanbul’dan Bandırma Vapuru ile yola çıktı."},
+ {q:"Millî Mücadele’nin başlangıcı kabul edilen tarih hangisidir?", o:["19 Mayıs 1919","30 Ağustos 1922","23 Nisan 1920","24 Temmuz 1923"], e:"Mustafa Kemal 19 Mayıs 1919’da Samsun’a çıktı."},
+ {q:"19 Mayıs her yıl hangi bayram olarak kutlanır?", o:["Atatürk’ü Anma, Gençlik ve Spor Bayramı","Ulusal Egemenlik ve Çocuk Bayramı","Zafer Bayramı","Cumhuriyet Bayramı"], e:"Atatürk 19 Mayıs’ı gençliğe armağan etmiştir."},
+ {q:"“Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır.” sözü nerede yayımlandı?", o:["Amasya Genelgesi","Erzurum Kongresi","Sivas Kongresi","Lozan Antlaşması"], e:"Amasya Genelgesi 22 Haziran 1919’da yayımlandı."},
+ {q:"“Vatan bir bütündür, parçalanamaz.” kararı hangi toplantıda alındı?", o:["Erzurum Kongresi","Sivas Kongresi","Amasya Genelgesi","Mudanya Ateşkesi"], e:"Erzurum Kongresi 23 Temmuz 1919’da toplandı; Temsil Heyeti de burada kuruldu."},
+ {q:"Yurttaki bütün direniş derneklerinin tek çatı altında birleştirildiği kongre hangisidir?", o:["Sivas Kongresi","Erzurum Kongresi","Havza","Amasya Genelgesi"], e:"Sivas Kongresi 4 Eylül 1919’da toplandı."},
+ {q:"Mustafa Kemal Samsun’dan sonra hangi sırayla ilerledi?", o:["Havza → Amasya → Erzurum → Sivas → Ankara","Ankara → Sivas → Erzurum → Amasya → Havza","Amasya → Havza → Sivas → Erzurum → Ankara","Erzurum → Amasya → Havza → Sivas → Ankara"], e:"Samsun → Havza → Amasya → Erzurum → Sivas → Ankara."},
+ {q:"Millî Mücadele’nin merkezi olan şehir hangisidir?", o:["Ankara","İstanbul","İzmir","Sivas"], e:"Mustafa Kemal ve Temsil Heyeti 27 Aralık 1919’da Ankara’ya geldi."},
+ {q:"Türkiye Büyük Millet Meclisi hangi tarihte açıldı?", o:["23 Nisan 1920","19 Mayıs 1919","29 Ekim 1923","30 Ekim 1918"], e:"TBMM 23 Nisan 1920’de Ankara’da açıldı."},
+ {q:"TBMM’nin ilk başkanı kimdir?", o:["Mustafa Kemal Paşa","İsmet Paşa","Kâzım Karabekir","Fevzi Paşa"], e:"Mustafa Kemal Paşa Meclisin başkanı seçildi."},
+ {q:"23 Nisan her yıl hangi bayram olarak kutlanır?", o:["Ulusal Egemenlik ve Çocuk Bayramı","Zafer Bayramı","Cumhuriyet Bayramı","Gençlik ve Spor Bayramı"], e:"Dünyada çocuklara armağan edilen ilk bayramdır."},
+ {q:"“Egemenlik kayıtsız şartsız milletindir.” sözü ne anlatır?", o:["Ülkeyi yönetme yetkisinin millete ait olduğunu","Ordunun çok güçlü olduğunu","Savaşın bittiğini","Başkentin değiştiğini"], e:"Buna millî egemenlik denir."},
+ {q:"Hangisi TBMM’nin Ankara’da açılmasının nedenlerinden biri DEĞİLDİR?", o:["Denize kıyısı olması","Düşman işgalinden uzak ve güvenli olması","Demir yoluyla diğer şehirlere bağlı olması","Batı Cephesi’ne yakın olması"], e:"Ankara’nın denize kıyısı yoktur; güvenli, demir yoluna bağlı ve cepheye yakın olduğu için seçildi."},
+ {q:"TBMM’nin tanımadığı ve hiçbir zaman uygulanamayan antlaşma hangisidir?", o:["Sevr Antlaşması","Lozan Barış Antlaşması","Mudanya Ateşkes Antlaşması","Gümrü Antlaşması"], e:"Sevr’e göre yurdumuz parçalanacaktı ama Millî Mücadele kazanıldığı için uygulanamadı."},
+ {q:"İstiklal Marşı’nın şairi kimdir?", o:["Mehmet Âkif Ersoy","Hasan Tahsin","Namık Kemal","Yahya Kemal"], e:"Mehmet Âkif Ersoy, İstiklal Marşı ile milletimize güç verdi."},
+ {q:"İstiklal Marşı TBMM’de hangi tarihte kabul edildi?", o:["12 Mart 1921","23 Nisan 1920","29 Ekim 1923","30 Ağustos 1922"], e:"İstiklal Marşı 12 Mart 1921’de kabul edildi."},
+ {q:"Doğu Cephesi’nde kime karşı savaşıldı?", o:["Ermenilere","Fransızlara","Yunanlılara","İtalyanlara"], e:"Doğu Cephesi’nde Ermenilere karşı savaşıldı."},
+ {q:"Doğu Cephesi komutanı kimdir?", o:["Kâzım Karabekir","İsmet Paşa","Fevzi Paşa","Yörük Ali Efe"], e:"Kâzım Karabekir komutasındaki ordu Sarıkamış ve Kars’ı kurtardı."},
+ {q:"TBMM’nin kazandığı ilk siyasi başarı olan antlaşma hangisidir?", o:["Gümrü Antlaşması","Ankara Antlaşması","Mudanya Ateşkes Antlaşması","Sevr Antlaşması"], e:"Gümrü Antlaşması (3 Aralık 1920) ile Doğu Cephesi kapandı."},
+ {q:"Güney Cephesi’nde kime karşı savaşıldı?", o:["Fransızlara","Ermenilere","Yunanlılara","İngilizlere"], e:"Maraş, Antep ve Urfa’yı işgal eden Fransızlara karşı savaşıldı."},
+ {q:"Maraş’ta Fransızlara ilk kurşunu sıkan kahraman kimdir?", o:["Sütçü İmam","Hasan Tahsin","Ali Saip Bey","Kara Fatma"], e:"Sütçü İmam bayrağımıza yapılan saygısızlığa dayanamadı."},
+ {q:"Antep’e kahramanlığı nedeniyle hangi unvan verildi?", o:["Gazi","Kahraman","Şanlı","Yiğit"], e:"Antep → Gaziantep oldu."},
+ {q:"Urfa’ya hangi unvan verildi?", o:["Şanlı","Gazi","Kahraman","Cesur"], e:"Urfa → Şanlıurfa oldu."},
+ {q:"Maraş’a hangi unvan verildi?", o:["Kahraman","Gazi","Şanlı","Ulu"], e:"Maraş → Kahramanmaraş oldu."},
+ {q:"Güney Cephesi’nde düzenli ordu yokken şehirlerimizi kimler savundu?", o:["Halk (Kuva-yı Millîye birlikleri)","İngiliz askerleri","Yunan ordusu","Yalnızca İstanbul hükûmeti"], e:"Kadın, erkek, genç, yaşlı demeden halk şehrini savundu."},
+ {q:"Güney Cephesi’ni kapatan ve Fransızlarla imzalanan antlaşma hangisidir?", o:["Ankara Antlaşması","Gümrü Antlaşması","Lozan Barış Antlaşması","Mondros Ateşkes Antlaşması"], e:"Ankara Antlaşması 20 Ekim 1921’de imzalandı."},
+ {q:"Batı Cephesi’nde kime karşı savaşıldı?", o:["Yunanlılara","Ermenilere","Fransızlara","Ruslara"], e:"Batı Cephesi en uzun ve en zorlu cepheydi."},
+ {q:"Düzenli ordumuzun kazandığı ilk zafer hangisidir?", o:["I. İnönü Savaşı","Sakarya Meydan Muharebesi","Büyük Taarruz","Kütahya-Eskişehir Savaşı"], e:"I. İnönü Savaşı Ocak 1921’de kazanıldı."},
+ {q:"I. ve II. İnönü Savaşlarında Batı Cephesi komutanı kimdir?", o:["İsmet Paşa","Kâzım Karabekir","Fevzi Paşa","Ali Saip Bey"], e:"Bu zaferlerden sonra İsmet Paşa “İnönü” soyadını aldı."},
+ {q:"Kütahya-Eskişehir yenilgisinden sonra TBMM Mustafa Kemal Paşa’ya hangi görevi verdi?", o:["Başkomutanlık","Başbakanlık","Cumhurbaşkanlığı","Doğu Cephesi Komutanlığı"], e:"Mustafa Kemal Paşa 5 Ağustos 1921’de Başkomutan oldu."},
+ {q:"Tekâlif-i Millîye emirleri neden yayımlandı?", o:["Ordunun ihtiyaçlarını halkın yardımıyla karşılamak için","Yeni bir meclis seçmek için","Barış antlaşması yapmak için","Başkenti belirlemek için"], e:"Ordunun silah, yiyecek, giyecek ve taşıt ihtiyacı çok büyüktü."},
+ {q:"Tekâlif-i Millîye emirleriyle her aile orduya ne verdi?", o:["Bir kat çamaşır, bir çift çorap ve çarık","Bir top ve tüfek","Bir kese altın","Bir otomobil"], e:"Millet elindeki az şeyi bile orduyla paylaştı."},
+ {q:"Sakarya Meydan Muharebesi ne kadar sürdü?", o:["22 gün 22 gece","3 gün","10 ay","1 hafta"], e:"Savaş 23 Ağustos – 13 Eylül 1921 arasında sürdü."},
+ {q:"Sakarya zaferinden sonra Mustafa Kemal Paşa’ya hangi rütbe ve unvan verildi?", o:["Mareşal rütbesi ve Gazi unvanı","Albay rütbesi ve Paşa unvanı","Başbakanlık","Cumhurbaşkanlığı"], e:"Halk ona artık Gazi Mustafa Kemal Paşa diyordu."},
+ {q:"Sakarya Meydan Muharebesi’ne neden “dönüm noktası” denir?", o:["Yunan ilerleyişi durduruldu, ordumuz saldırıya hazırlandı","Lozan Antlaşması imzalandı","Cumhuriyet ilan edildi","TBMM açıldı"], e:"Bu savaştan sonra ordumuz savunmadan saldırıya geçti."},
+ {q:"Büyük Taarruz nereden başladı?", o:["Afyonkarahisar – Kocatepe","Samsun","Sakarya Nehri","İzmir"], e:"Taarruz emri 26 Ağustos 1922’de Kocatepe’den verildi."},
+ {q:"Zafer Bayramı hangi gün kutlanır?", o:["30 Ağustos","19 Mayıs","23 Nisan","29 Ekim"], e:"30 Ağustos 1922’de Başkomutanlık Meydan Muharebesi kazanıldı."},
+ {q:"“Ordular! İlk hedefiniz Akdeniz’dir. İleri!” emrini kim verdi?", o:["Mustafa Kemal Paşa","İsmet Paşa","Kâzım Karabekir","Fevzi Paşa"], e:"Başkomutan Mustafa Kemal Paşa bu emri 1 Eylül 1922’de verdi."},
+ {q:"Ordumuz İzmir’e hangi tarihte girdi?", o:["9 Eylül 1922","15 Mayıs 1919","29 Ekim 1923","23 Nisan 1920"], e:"Hasan Tahsin’in ilk kurşunu sıktığı şehir özgürlüğüne kavuştu."},
+ {q:"Büyük Taarruz’da ordumuz hangi yöne doğru ilerledi?", o:["Doğudan batıya","Batıdan doğuya","Kuzeyden güneye","Güneyden kuzeye"], e:"Afyonkarahisar’dan İzmir’e, yani doğudan batıya ilerledi."},
+ {q:"Silahların sustuğu, İstanbul ve Doğu Trakya’nın savaşmadan kurtarıldığı antlaşma hangisidir?", o:["Mudanya Ateşkes Antlaşması","Mondros Ateşkes Antlaşması","Sevr Antlaşması","Gümrü Antlaşması"], e:"Mudanya Ateşkes Antlaşması 11 Ekim 1922’de imzalandı."},
+ {q:"Lozan Barış Antlaşması hangi ülkede imzalandı?", o:["İsviçre","Fransa","İngiltere","İtalya"], e:"Barış görüşmeleri İsviçre’nin Lozan şehrinde yapıldı."},
+ {q:"Lozan’da Türk heyetine kim başkanlık etti?", o:["İsmet Paşa","Mustafa Kemal Paşa","Kâzım Karabekir","Mehmet Âkif Ersoy"], e:"İsmet Paşa Mudanya ve Lozan’da Türkiye’yi temsil etti."},
+ {q:"Lozan Barış Antlaşması’nın en önemli sonucu nedir?", o:["Yeni Türk devletinin bağımsızlığı bütün dünyaya kabul ettirildi","Osmanlı ordusunun silahları alındı","Yurdumuz işgal edildi","Yunanlılar İzmir’e çıktı"], e:"Lozan 24 Temmuz 1923’te imzalandı."},
+ {q:"Ankara hangi tarihte başkent ilan edildi?", o:["13 Ekim 1923","23 Nisan 1920","29 Ekim 1923","19 Mayıs 1919"], e:"Ankara 13 Ekim 1923’te başkent oldu."},
+ {q:"Cumhuriyet hangi tarihte ilan edildi?", o:["29 Ekim 1923","23 Nisan 1920","30 Ağustos 1922","24 Temmuz 1923"], e:"29 Ekim her yıl Cumhuriyet Bayramı olarak kutlanır."},
+ {q:"Cumhuriyetin ilk cumhurbaşkanı kimdir?", o:["Mustafa Kemal Atatürk","İsmet İnönü","Fevzi Çakmak","Kâzım Karabekir"], e:"İlk başbakan ise İsmet Paşa oldu."},
+ {q:"Savaştan sonra kendisine bağlanan maaşı Kızılay’a bağışlayan kadın kahraman kimdir?", o:["Kara Fatma","Şerife Bacı","Halime Çavuş","Gördesli Makbule"], e:"Kara Fatma: “Ben bütün mücadeleleri vatanım ve milletim için yaptım.” dedi."},
+ {q:"Kağnıyla cephane taşırken soğuk bir kış gecesi yavrusuyla donarak şehit olan kahraman kimdir?", o:["Şerife Bacı","Kara Fatma","Tayyar Rahmiye","Halime Çavuş"], e:"Şerife Bacı cephaneyi kendi örtüsüyle korumuştu."},
+ {q:"Hangi cephe – düşman eşleştirmesi DOĞRUDUR?", o:["Batı Cephesi – Yunanlılar","Doğu Cephesi – Fransızlar","Güney Cephesi – Yunanlılar","Batı Cephesi – Ermeniler"], e:"Doğu: Ermeniler · Güney: Fransızlar · Batı: Yunanlılar."}
+];
+
+const STOPS = [
+ {n:"İstanbul", y:"Başlangıç", info:"🚢 Yolculuk İstanbul’dan başlıyor. Mustafa Kemal Bandırma Vapuru ile Samsun’a gidecek!"},
+ {n:"Samsun", y:"19 Mayıs 1919", info:"⚓ Samsun: Mustafa Kemal Samsun’a çıktı, Millî Mücadele başladı!"},
+ {n:"Havza", y:"1919", info:"📣 Havza: Halk, işgalleri protesto eden mitinglere çağrıldı."},
+ {n:"Amasya", y:"22 Haziran 1919", info:"📜 Amasya Genelgesi: “Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır.”"},
+ {n:"Erzurum", y:"23 Temmuz 1919", info:"🤝 Erzurum Kongresi: Vatan bir bütündür, parçalanamaz!"},
+ {n:"Sivas", y:"4 Eylül 1919", info:"🧩 Sivas Kongresi: Bütün direniş dernekleri tek çatı altında birleşti."},
+ {n:"Ankara", y:"23 Nisan 1920", info:"🏛️ Ankara: Türkiye Büyük Millet Meclisi açıldı. Egemenlik kayıtsız şartsız milletindir!"},
+ {n:"İnönü", y:"1921", info:"⚔️ İnönü: Düzenli ordumuz ilk zaferini kazandı!"},
+ {n:"Sakarya", y:"1921", info:"🛡️ Sakarya: 22 gün 22 gece süren savaş kazanıldı. Mustafa Kemal’e Gazi unvanı verildi."},
+ {n:"Kocatepe", y:"26 Ağustos 1922", info:"🌅 Kocatepe: Büyük Taarruz başladı! 30 Ağustos’ta zafer kazanıldı."},
+ {n:"İzmir", y:"9 Eylül 1922", info:"🎉 İzmir: “Ordular! İlk hedefiniz Akdeniz’dir.” Ordumuz İzmir’e girdi!"},
+ {n:"Lozan", y:"24 Temmuz 1923", info:"🕊️ Lozan: Bağımsızlığımız bütün dünyaya kabul ettirildi."},
+ {n:"Cumhuriyet", y:"29 Ekim 1923", info:"🇹🇷 Cumhuriyet ilan edildi! Yaşasın Cumhuriyet!"}
+];
+
+const HEROES = [
+ {n:"Hasan Tahsin", c:["Mesleğim gazeteciliktir.","İzmir’in işgal edildiği sabah Kordonboyu’ndaki kalabalığın içindeydim.","Yunan askerlerine ilk kurşunu ben sıktım; bana “İlk Kurşun” kahramanı denir."]},
+ {n:"Sütçü İmam", c:["Güney Cephesi’nde Fransızlara karşı direndim.","Gündüzleri köy köy dolaşıp halkı direnişe çağırdım.","Bayrağımıza yapılan saygısızlığa dayanamayıp Maraş’ta ilk kurşunu sıktım."]},
+ {n:"Şahin Bey", c:["Asıl adım Mehmet Sait’tir.","Kilis–Antep yolunu keserek düşmana yardım gitmesini engelledim.","Antep’i savunurken mermim bitince süngüyle hücum ettim ve şehit oldum."]},
+ {n:"Ali Saip Bey", c:["Güney Cephesi’nde Fransızlara karşı savaştım.","Halkı örgütleyip Fransız askerlerini kuşattık.","Urfa’nın Fransız işgalinden kurtarılmasında direnişi ben yönettim."]},
+ {n:"Kâzım Karabekir", c:["İstanbul’da doğdum, daha sonra TBMM Başkanlığı da yaptım.","Komutamdaki ordu Sarıkamış ve Kars’ı kurtardı.","Doğu Cephesi komutanıydım; Gümrü Antlaşması benim zaferimden sonra imzalandı."]},
+ {n:"İsmet Paşa", c:["Mudanya ve Lozan’da Türkiye’yi temsil ettim.","Cumhuriyetin ilk başbakanı ve ikinci cumhurbaşkanıyım.","Batı Cephesi komutanıydım; kazandığım zaferin adı soyadım oldu."]},
+ {n:"Fevzi Paşa", c:["İlk meclis hükûmetinde Millî Savunma Bakanıydım.","Genelkurmay Başkanı olarak savaşları planladım.","Soyadım Çakmak’tır; Sakarya’dan sonra mareşal oldum."]},
+ {n:"Yörük Ali Efe", c:["Aydınlıyım.","Malgaç Köprüsü’ndeki düşman karakoluna baskın yaptım.","Aydın’da ilk Kuva-yı Millîye birliğini kurdum, İstiklal Madalyası aldım."]},
+ {n:"Kara Fatma", c:["Erzurum’da doğdum, asıl adım Fatma Seher’dir.","Kendi kurduğum birlikle İnönü, Sakarya ve Dumlupınar’da savaştım.","Mustafa Kemal Paşa bana “Bütün kadınlar senin gibi olsaydı…” dedi; maaşımı Kızılay’a bağışladım."]},
+ {n:"Halime Çavuş", c:["Kastamonuluyum.","Ailem istemese de savaşa katıldım; arkadaşlarım beni uzun süre “Halim” sandı.","Erkek kılığına girip öküz arabalarıyla cephane taşıdım ve çavuş rütbesi aldım."]},
+ {n:"Şerife Bacı", c:["Kastamonu’nun İnebolu ilçesinden cepheye yük taşıdım.","Kağnımdaki cephaneyi kendi örtümle korudum.","Soğuk bir kış gecesi yavrumla birlikte donarak şehit oldum."]},
+ {n:"Tayyar Rahmiye", c:["Osmaniyeliyim.","Fransızların halka yaptığı zulümlere karşı gönüllü olarak savaştım.","Atılganlığım yüzünden bana “uçan” anlamına gelen bir unvan verildi."]},
+ {n:"Gördesli Makbule", c:["Manisalıyım.","Eşimle birlikte Kuva-yı Millîye’ye katıldım.","1921’de Yunan askerlerine karşı çarpışırken şehit oldum."]},
+ {n:"Mehmet Âkif Ersoy", c:["Ben bir şairim.","Yazdıklarımla ve vaazlarımla milletimize umut ve cesaret verdim.","İstiklal Marşı’nı ben yazdım."]},
+ {n:"Mustafa Kemal Paşa", c:["Çanakkale’deki başarılarımla milletin sevgisini kazandım.","19 Mayıs 1919’da Samsun’a çıktım.","TBMM’nin ilk başkanı ve Türkiye Cumhuriyeti’nin ilk cumhurbaşkanıyım."]}
+];
+
+// k: sıralama anahtarı (YYYYMMDD)
+const EVENTS = [
+ {t:"Mondros Ateşkes Antlaşması imzalandı", d:"30 Ekim 1918", k:19181030},
+ {t:"Yunanlılar İzmir’i işgal etti, Hasan Tahsin ilk kurşunu sıktı", d:"15 Mayıs 1919", k:19190515},
+ {t:"Mustafa Kemal Samsun’a çıktı", d:"19 Mayıs 1919", k:19190519},
+ {t:"Amasya Genelgesi yayımlandı", d:"22 Haziran 1919", k:19190622},
+ {t:"Erzurum Kongresi toplandı", d:"23 Temmuz 1919", k:19190723},
+ {t:"Sivas Kongresi toplandı", d:"4 Eylül 1919", k:19190904},
+ {t:"Mustafa Kemal ve Temsil Heyeti Ankara’ya geldi", d:"27 Aralık 1919", k:19191227},
+ {t:"Maraş Fransızlardan kurtuldu", d:"12 Şubat 1920", k:19200212},
+ {t:"TBMM açıldı", d:"23 Nisan 1920", k:19200423},
+ {t:"Sevr Antlaşması imzalandı (uygulanamadı)", d:"10 Ağustos 1920", k:19200810},
+ {t:"Gümrü Antlaşması ile Doğu Cephesi kapandı", d:"3 Aralık 1920", k:19201203},
+ {t:"I. İnönü Zaferi kazanıldı", d:"Ocak 1921", k:19210110},
+ {t:"İstiklal Marşı kabul edildi", d:"12 Mart 1921", k:19210312},
+ {t:"Mustafa Kemal Paşa Başkomutan oldu", d:"5 Ağustos 1921", k:19210805},
+ {t:"Sakarya Meydan Muharebesi kazanıldı", d:"13 Eylül 1921", k:19210913},
+ {t:"Fransızlarla Ankara Antlaşması imzalandı", d:"20 Ekim 1921", k:19211020},
+ {t:"Antep Fransızlardan kurtuldu", d:"25 Aralık 1921", k:19211225},
+ {t:"Büyük Taarruz başladı", d:"26 Ağustos 1922", k:19220826},
+ {t:"Başkomutanlık Meydan Muharebesi kazanıldı", d:"30 Ağustos 1922", k:19220830},
+ {t:"Ordumuz İzmir’e girdi", d:"9 Eylül 1922", k:19220909},
+ {t:"Mudanya Ateşkes Antlaşması imzalandı", d:"11 Ekim 1922", k:19221011},
+ {t:"Lozan Barış Antlaşması imzalandı", d:"24 Temmuz 1923", k:19230724},
+ {t:"Ankara başkent ilan edildi", d:"13 Ekim 1923", k:19231013},
+ {t:"Cumhuriyet ilan edildi", d:"29 Ekim 1923", k:19231029}
+];
+
+/* =========================================================
+   AYARLAR & ORTAK
+   ========================================================= */
+const COLORS = ["#d62828","#1d4ed8","#16a34a","#f59e0b"];
+const DEFAULT_NAMES = ["Kırmızı Takım","Mavi Takım","Yeşil Takım","Sarı Takım"];
+const S = {teams:2, time:30, step:1, rounds:3, names:[...DEFAULT_NAMES], sound:true};
+let teams = [], turn = 0;
+const $ = id => document.getElementById(id);
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+function bindSeg(id,key){
+  $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    $(id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); S[key]=+b.dataset.v; if(key==="teams") renderTeamInputs();
+  });
+}
+function renderTeamInputs(){
+  const box=$("teamInputs"); box.innerHTML="";
+  for(let i=0;i<4;i++){
+    const inp=document.createElement("input");
+    inp.value=S.names[i]; inp.style.borderColor=COLORS[i]; inp.disabled=i>=S.teams; inp.maxLength=20;
+    inp.oninput=()=>S.names[i]=inp.value||DEFAULT_NAMES[i];
+    box.appendChild(inp);
+  }
+}
+bindSeg("segTeams","teams"); bindSeg("segTime","time"); bindSeg("segStep","step"); bindSeg("segRounds","rounds");
+renderTeamInputs();
+
+function makeTeams(){ teams = Array.from({length:S.teams},(_,i)=>({name:S.names[i]||DEFAULT_NAMES[i],color:COLORS[i],pos:0,score:0,joker:true})); turn=0; }
+function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); $(id).classList.add("active"); window.scrollTo(0,0); }
+function goHome(){ stopTimer(); $("qOverlay").classList.remove("show"); show("home"); }
+function toggleFS(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+function toggleSound(){ S.sound=!S.sound; $("sndBtn").textContent=S.sound?"🔊 Ses Açık":"🔇 Ses Kapalı"; }
+
+function renderScores(boxId, mode){
+  const box=$(boxId); box.innerHTML="";
+  teams.forEach((t,i)=>{
+    const d=document.createElement("div"); d.className="tchip"+(i===turn?" turn":"");
+    d.style.borderColor=t.color;
+    const val = mode==="route" ? `${t.pos}/12` : t.score;
+    d.innerHTML=`<span class="dot" style="background:${t.color}"></span>${esc(t.name)} <span class="pts">${val}</span>`+(mode==="route"?`<span class="jk">${t.joker?"✂️":""}</span>`:"");
+    box.appendChild(d);
+  });
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+/* ---------- ses ---------- */
+let actx=null;
+function tone(freqs,dur=.15,type="sine",vol=.18){
+  if(!S.sound) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    let t=actx.currentTime;
+    freqs.forEach(f=>{
+      const o=actx.createOscillator(), g=actx.createGain();
+      o.type=type; o.frequency.value=f; g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+dur); t+=dur*.9;
+    });
+  }catch(e){}
+}
+const sndOK=()=>tone([523,659,784],.14,"triangle");
+const sndNo=()=>tone([300,220],.22,"sawtooth",.1);
+const sndTick=()=>tone([880],.05,"square",.05);
+const sndWin=()=>tone([523,659,784,1047,784,1047],.18,"triangle");
+
+/* ---------- zamanlayıcı ---------- */
+let tInt=null, tLeft=0;
+function startTimer(onEnd){
+  stopTimer();
+  if(!S.time){ $("timer").style.visibility="hidden"; return; }
+  $("timer").style.visibility="visible"; tLeft=S.time; drawTimer();
+  tInt=setInterval(()=>{ tLeft--; drawTimer(); if(tLeft<=5&&tLeft>0) sndTick(); if(tLeft<=0){ stopTimer(); onEnd(); } },1000);
+}
+function drawTimer(){ $("timerTxt").textContent=tLeft; $("timer").style.setProperty("--p",(tLeft/S.time*100)+"%"); }
+function stopTimer(){ if(tInt){clearInterval(tInt); tInt=null;} }
+
+/* =========================================================
+   1) KURTULUŞ YOLU YARIŞI
+   ========================================================= */
+let qPool=[], curQ=null, answered=false;
+const NODE_POS = (()=> {
+  const p=[]; const r1=[90,290,490,690,890], r2=[860,640,420,200], r3=[140,390,640,880];
+  r1.forEach(x=>p.push([x,80])); r2.forEach(x=>p.push([x,235])); r3.forEach(x=>p.push([x,390]));
+  return p;
+})();
+
+function startRoute(){
+  makeTeams(); qPool=shuffle(QUESTIONS);
+  show("route"); drawMap(); updateRouteUI();
+  $("stopInfo").textContent=STOPS[0].info;
+}
+function drawMap(){
+  const svg=$("map"); const P=NODE_POS;
+  let d=`M${P[0][0]},${P[0][1]}`;
+  for(let i=1;i<P.length;i++){
+    const [x0,y0]=P[i-1],[x,y]=P[i];
+    if(y!==y0){ const cx = x0>500 ? 985 : 15; d+=` C${cx},${y0} ${cx},${y} ${x},${y}`; } else d+=` L${x},${y}`;
+  }
+  let h=`<defs><filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-opacity=".25"/></filter></defs>`;
+  h+=`<path d="${d}" fill="none" stroke="#e9d9bf" stroke-width="26" stroke-linecap="round"/>`;
+  h+=`<path d="${d}" fill="none" stroke="#c9a978" stroke-width="4" stroke-dasharray="14 12" stroke-linecap="round"/>`;
+  P.forEach(([x,y],i)=>{
+    const last=i===P.length-1;
+    h+=`<g id="node${i}" filter="url(#sh)">`;
+    h+= last
+      ? `<circle cx="${x}" cy="${y}" r="38" fill="#c1121f" stroke="#fff" stroke-width="5"/><text x="${x}" y="${y+12}" text-anchor="middle" font-size="34" fill="#fff">★</text>`
+      : `<circle class="nodec" cx="${x}" cy="${y}" r="30" fill="#fff" stroke="#1d2b4f" stroke-width="4"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="800" fill="#1d2b4f">${i===0?"🚢":i}</text>`;
+    h+=`</g>`;
+    h+=`<text class="node-label" x="${x}" y="${y+(last?62:56)}" text-anchor="middle">${STOPS[i].n}</text>`;
+    h+=`<text class="node-year" x="${x}" y="${y+(last?80:74)}" text-anchor="middle">${STOPS[i].y}</text>`;
+  });
+  teams.forEach((t,i)=>{
+    h+=`<g class="token" id="tok${i}"><circle r="15" fill="${t.color}" stroke="#fff" stroke-width="4"/><text y="6" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${i+1}</text></g>`;
+  });
+  svg.innerHTML=h; placeTokens();
+}
+function tokenXY(i,pos){
+  const [x,y]=NODE_POS[Math.min(pos,12)];
+  const n=teams.length, spread=26, start=-(n-1)*spread/2;
+  return [x+start+i*spread, y-48];
+}
+function placeTokens(){
+  teams.forEach((t,i)=>{ const [x,y]=tokenXY(i,t.pos); const g=$("tok"+i); g.style.transform=`translate(${x}px,${y}px)`; });
+  teams.forEach(t=>{ for(let k=1;k<=Math.min(t.pos,11);k++){ const c=document.querySelector(`#node${k} .nodec`); if(c) c.setAttribute("fill","#ffe9a8"); } });
+}
+function updateRouteUI(){
+  renderScores("routeScores","route");
+  const t=teams[turn];
+  $("routeTurn").innerHTML=`Sıra: <span style="color:${t.color}">${esc(t.name)}</span>`;
+  $("askBtn").disabled=false;
+}
+function askRouteQ(){
+  if(!qPool.length) qPool=shuffle(QUESTIONS);
+  curQ=qPool.pop(); answered=false;
+  const t=teams[turn];
+  $("qTeam").textContent=t.name; $("qTeam").style.background=t.color;
+  $("qText").textContent=curQ.q;
+  const opts=shuffle(curQ.o.map((txt,i)=>({txt,ok:i===0})));
+  const box=$("qOpts"); box.innerHTML="";
+  opts.forEach((o,i)=>{
+    const b=document.createElement("button"); b.className="opt"; b.dataset.ok=o.ok?"1":"0";
+    b.innerHTML=`<b>${"ABCD"[i]}</b><span>${esc(o.txt)}</span>`;
+    b.onclick=()=>answerRoute(b); box.appendChild(b);
+  });
+  $("qFb").className="feedback"; $("qFb").textContent="";
+  $("qContinue").style.display="none";
+  $("jokerBtn").style.display=""; $("jokerBtn").disabled=!t.joker;
+  $("qOverlay").classList.add("show");
+  startTimer(()=>answerRoute(null));
+}
+function useJoker(){
+  const t=teams[turn]; if(!t.joker||answered) return;
+  t.joker=false; $("jokerBtn").disabled=true; renderScores("routeScores","route");
+  const wrong=[...$("qOpts").children].filter(b=>b.dataset.ok==="0");
+  shuffle(wrong).slice(0,2).forEach(b=>{b.classList.add("gone"); b.disabled=true;});
+  tone([660,440],.1);
+}
+function answerRoute(btn){
+  if(answered) return; answered=true; stopTimer();
+  const all=[...$("qOpts").children];
+  all.forEach(b=>{ b.disabled=true; if(b.dataset.ok==="1") b.classList.add("correct"); });
+  const ok = btn && btn.dataset.ok==="1";
+  if(btn && !ok) btn.classList.add("wrong");
+  const fb=$("qFb");
+  if(ok){ fb.className="feedback ok"; fb.innerHTML=`✅ Doğru! ${S.step>1?S.step+" durak":"Bir durak"} ilerliyorsunuz. <br><small>${esc(curQ.e)}</small>`; sndOK(); }
+  else { fb.className="feedback no"; fb.innerHTML=`${btn?"❌ Yanlış cevap.":"⏰ Süre doldu!"} Doğru cevap: <b>${esc(curQ.o[0])}</b><br><small>${esc(curQ.e)}</small>`; sndNo(); }
+  curQ._ok=ok;
+  $("jokerBtn").style.display="none";
+  $("qContinue").style.display="";
+}
+function closeRouteQ(){
+  $("qOverlay").classList.remove("show");
+  const t=teams[turn];
+  if(curQ._ok){
+    t.pos=Math.min(12,t.pos+S.step); placeTokens();
+    $("stopInfo").textContent=STOPS[t.pos].info;
+    if(t.pos>=12){ setTimeout(()=>finish(`${t.name} Cumhuriyet’e ilk ulaşan takım oldu!`, "route"),1100); renderScores("routeScores","route"); return; }
+  }
+  turn=(turn+1)%teams.length; updateRouteUI();
+}
+document.addEventListener("keydown",e=>{
+  if($("qOverlay").classList.contains("show")){
+    const i="1234".indexOf(e.key)>-1?"1234".indexOf(e.key):"abcd".indexOf(e.key.toLowerCase());
+    if(i>-1 && !answered){ const b=$("qOpts").children[i]; if(b&&!b.disabled) answerRoute(b); }
+    if((e.key==="Enter"||e.key===" ") && answered){ e.preventDefault(); closeRouteQ(); }
+  }
+});
+
+/* =========================================================
+   2) KİM BU KAHRAMAN?
+   ========================================================= */
+let heroDeck=[], curHero=null, clueIdx=0, heroTurns=0, heroDone=0, heroAnswered=false;
+function startHero(){
+  makeTeams(); heroDeck=shuffle(HEROES);
+  heroTurns=Math.min(HEROES.length, teams.length*S.rounds); heroDone=0;
+  show("hero"); heroLoad();
+}
+function heroLoad(){
+  curHero=heroDeck.pop(); clueIdx=0; heroAnswered=false;
+  const t=teams[turn];
+  renderScores("heroScores","hero");
+  $("heroRound").textContent=`Soru ${heroDone+1} / ${heroTurns}`;
+  $("heroTurn").innerHTML=`Sıra: <span style="color:${t.color}">${esc(t.name)}</span>`;
+  $("heroPortrait").textContent="?"; $("heroPortrait").style.background=`linear-gradient(135deg,${t.color},#e85d04)`;
+  $("clues").innerHTML=""; addClue();
+  const others=shuffle(HEROES.filter(h=>h.n!==curHero.n)).slice(0,3).map(h=>h.n);
+  const opts=shuffle([curHero.n,...others]);
+  const box=$("heroOpts"); box.innerHTML="";
+  opts.forEach((n,i)=>{
+    const b=document.createElement("button"); b.className="opt"; b.dataset.ok=n===curHero.n?"1":"0";
+    b.innerHTML=`<b>${"ABCD"[i]}</b><span>${esc(n)}</span>`; b.onclick=()=>heroAnswer(b); box.appendChild(b);
+  });
+  $("heroFb").className="feedback"; $("heroNext").style.display="none"; $("nextClueBtn").disabled=false;
+}
+function addClue(){
+  const d=document.createElement("div"); d.className="clue";
+  d.innerHTML=`<em>İpucu ${clueIdx+1}:</em>${esc(curHero.c[clueIdx])}`;
+  $("clues").appendChild(d);
+  $("cluePts").textContent=`Şimdi bilirseniz: ${3-clueIdx} puan`;
+  if(clueIdx>=2) $("nextClueBtn").disabled=true;
+}
+function nextClue(){ if(heroAnswered||clueIdx>=2) return; clueIdx++; addClue(); tone([500],.08); }
+function heroAnswer(btn){
+  if(heroAnswered) return; heroAnswered=true;
+  const heroPtsIdx=clueIdx;
+  [...$("heroOpts").children].forEach(b=>{b.disabled=true; if(b.dataset.ok==="1") b.classList.add("correct");});
+  while(clueIdx<2){ clueIdx++; addClue(); }
+  $("nextClueBtn").disabled=true;
+  const fb=$("heroFb"), t=teams[turn];
+  const ok=btn.dataset.ok==="1";
+  if(ok){ const pts=3-heroPtsIdx; t.score+=pts; fb.className="feedback ok"; fb.innerHTML=`✅ Doğru! Bu kahraman <b>${esc(curHero.n)}</b>. +${pts} puan`; sndOK(); }
+  else { btn.classList.add("wrong"); fb.className="feedback no"; fb.innerHTML=`❌ Yanlış. Bu kahraman <b>${esc(curHero.n)}</b>.`; sndNo(); }
+  $("heroPortrait").textContent="🎖️"; $("cluePts").textContent="";
+  renderScores("heroScores","hero");
+  heroDone++;
+  $("heroNext").textContent = heroDone>=heroTurns ? "Sonuçları Gör 🏆" : "Sıradaki Takım ▶";
+  $("heroNext").style.display="";
+}
+function heroNextTurn(){
+  if(heroDone>=heroTurns){ finish("Kahramanlarımızı en iyi tanıyan takım belli oldu!","score"); return; }
+  turn=(turn+1)%teams.length; heroLoad();
+}
+
+/* =========================================================
+   3) ZAMAN ŞERİDİ
+   ========================================================= */
+let tlTurns=0, tlDone=0, tlSet=[], tlPlaced=[], tlChecked=false;
+function startTimeline(){
+  makeTeams(); tlTurns=teams.length*S.rounds; tlDone=0;
+  show("timeline"); tlLoad();
+}
+function pickEvents(){
+  // farklı yıllardan 4 olay (4. sınıf için anlaşılır olsun diye)
+  const byYear={}; EVENTS.forEach(e=>{const y=String(e.k).slice(0,4);(byYear[y]=byYear[y]||[]).push(e);});
+  const years=shuffle(Object.keys(byYear)).slice(0,4);
+  return years.map(y=>shuffle(byYear[y])[0]);
+}
+function tlLoad(){
+  tlSet=shuffle(pickEvents()); tlPlaced=[]; tlChecked=false;
+  const t=teams[turn];
+  renderScores("tlScores","score");
+  $("tlRound").textContent=`Tur ${tlDone+1} / ${tlTurns}`;
+  $("tlTurn").innerHTML=`Sıra: <span style="color:${t.color}">${esc(t.name)}</span>`;
+  $("tlFb").className="feedback"; $("tlNext").style.display="none"; $("tlCheck").style.display="";
+  tlRender();
+}
+function tlRender(){
+  const slots=$("slots"); slots.innerHTML="";
+  for(let i=0;i<tlSet.length;i++){
+    const s=document.createElement("div"); s.className="slot"; const ev=tlPlaced[i];
+    s.innerHTML=`<span class="num">${i+1}</span>`+(ev?esc(ev.t):`<span class="hint">${i===0?"En eski":i===tlSet.length-1?"En yeni":""}</span>`);
+    if(ev){ s.classList.add("filled"); if(!tlChecked) s.onclick=()=>{ tlPlaced.splice(i,1); tlRender(); }; }
+    if(tlChecked && ev){ const right=[...tlSet].sort((a,b)=>a.k-b.k)[i]===ev; s.classList.add(right?"good":"bad"); s.innerHTML+=`<span class="date">${esc(ev.d)}</span>`; }
+    slots.appendChild(s);
+  }
+  const cards=$("ecards"); cards.innerHTML="";
+  tlSet.forEach(ev=>{
+    const c=document.createElement("button"); c.className="ecard"+(tlPlaced.includes(ev)?" used":"");
+    c.textContent=ev.t; c.onclick=()=>{ if(tlChecked||tlPlaced.includes(ev)) return; tlPlaced.push(ev); tone([600],.06); tlRender(); };
+    cards.appendChild(c);
+  });
+  $("tlCheck").disabled = tlPlaced.length!==tlSet.length || tlChecked;
+}
+function tlCheck(){
+  tlChecked=true;
+  const correct=[...tlSet].sort((a,b)=>a.k-b.k);
+  let n=0; tlPlaced.forEach((e,i)=>{ if(correct[i]===e) n++; });
+  let pts=n + (n===tlSet.length?2:0);
+  teams[turn].score+=pts;
+  const fb=$("tlFb");
+  if(n===tlSet.length){ fb.className="feedback ok"; fb.innerHTML=`🎯 Harika! Hepsi doğru sırada. +${pts} puan (2 bonus dahil)`; sndOK(); }
+  else { fb.className=n>0?"feedback ok":"feedback no"; fb.innerHTML=`${n} kart doğru yerde: +${pts} puan.<br><small>Doğru sıra: ${correct.map(e=>esc(e.t)+" ("+esc(e.d)+")").join(" → ")}</small>`; n>0?tone([523,659],.12):sndNo(); }
+  tlRender(); renderScores("tlScores","score");
+  tlDone++; $("tlCheck").style.display="none";
+  $("tlNext").textContent = tlDone>=tlTurns ? "Sonuçları Gör 🏆" : "Sıradaki Takım ▶";
+  $("tlNext").style.display="";
+}
+function tlNextTurn(){
+  if(tlDone>=tlTurns){ finish("Zaman yolculuğunun ustası belli oldu!","score"); return; }
+  turn=(turn+1)%teams.length; tlLoad();
+}
+
+/* =========================================================
+   BİTİŞ
+   ========================================================= */
+function finish(sub,mode){
+  const ranked=[...teams].sort((a,b)=> mode==="route" ? b.pos-a.pos : b.score-a.score);
+  const top=ranked[0], tie = mode!=="route" && ranked[1] && ranked[1].score===top.score;
+  $("endTitle").textContent = tie ? "Berabere! 🤝" : `Tebrikler ${top.name}!`;
+  $("endSub").textContent = tie ? "Birden fazla takım aynı puanı topladı. Hepinizi kutluyoruz!" : sub;
+  const order=[1,0,2,3].filter(i=>i<ranked.length), heights=[220,160,120,90];
+  $("podium").innerHTML = order.map(i=>{
+    const t=ranked[i], val = mode==="route" ? `${t.pos}/12 durak` : `${t.score} puan`;
+    return `<div class="pod"><div class="nm" style="color:${t.color}">${esc(t.name)}</div><div class="sc">${val}</div><div class="bar" style="height:${heights[i]}px;background:${t.color}">${i+1}</div></div>`;
+  }).join("");
+  show("end"); sndWin(); confetti();
+}
+function confetti(){
+  const c=$("confetti"), x=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight;
+  const P=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,s:6+Math.random()*8,v:2+Math.random()*4,r:Math.random()*6,col:["#c1121f","#ffffff","#f2b632","#1d4ed8"][Math.floor(Math.random()*4)]}));
+  let f=0; (function loop(){ x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{p.y+=p.v;p.x+=Math.sin((f+p.r*20)/20);p.r+=.1; x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();});
+    if(++f<260) requestAnimationFrame(loop); else x.clearRect(0,0,c.width,c.height); })();
+}
+</script>
+</body>
+</html>
